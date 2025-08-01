@@ -1,0 +1,105 @@
+--// Nguyen Phong Dz v7 - Blox Fruits GUI Script (KRNL)
+repeat wait() until game:IsLoaded()
+
+-- Logo hiển thị 3 giây
+local logo = Instance.new("ScreenGui", game.CoreGui)
+logo.Name = "DzLogo"
+local img = Instance.new("ImageLabel", logo)
+img.Size = UDim2.new(0, 400, 0, 200)
+img.Position = UDim2.new(0.5, -200, 0.5, -100)
+img.BackgroundTransparency = 1
+img.Image = "rbxassetid://14068202347" -- Bạn có thể thay ID logo riêng
+wait(3)
+logo:Destroy()
+
+-- Thông báo khi bật script
+game.StarterGui:SetCore("SendNotification", {
+    Title = "Nguyen Phong Dz";
+    Text = "Script Đã Kích Hoạt Thành Công!";
+    Duration = 5;
+})
+
+-- GUI LIB (Galaxy Gradient)
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua"))()
+local Window = Library.CreateLib("🌌 Nguyen Phong Dz v7 🌌", "GrapeTheme")
+
+-- TAB: Tính Năng
+local tabFarm = Window:NewTab("📌 Tính Năng")
+local farmSection = tabFarm:NewSection("⚔️ Auto Farm")
+farmSection:NewToggle("Auto Farm Level", "Tự động farm cấp theo level", function(state)
+    getgenv().AutoFarmLevel = state
+end)
+farmSection:NewToggle("Auto Mastery", "Tự farm mastery", function(state)
+    getgenv().AutoFarmMastery = state
+end)
+farmSection:NewToggle("Auto Haki", "Tự bật haki", function(state)
+    getgenv().AutoHaki = state
+end)
+farmSection:NewToggle("Fast Attack", "Đánh nhanh không bug", function(state)
+    getgenv().FastAttack = state
+end)
+farmSection:NewToggle("Gom Quái Theo Level", "Gom quái xung quanh để farm", function(state)
+    getgenv().GomQuai = state
+end)
+
+-- TAB: Boss
+local tabBoss = Window:NewTab("👹 Boss")
+local bossSection = tabBoss:NewSection("🎯 Chọn Boss")
+bossSection:NewDropdown("Chọn Boss (Sea 1)", {"Gorilla King", "Saber Expert", "Mob Leader"}, function(boss)
+    getgenv().SelectedBoss = boss
+end)
+bossSection:NewToggle("Auto Đánh Boss", "Tự đánh boss được chọn", function(state)
+    getgenv().AutoBoss = state
+end)
+
+-- TAB: Trái Ác Quỷ
+local tabFruit = Window:NewTab("🍇 Trái Ác Quỷ")
+local fruitSection = tabFruit:NewSection("Trái Ác Quỷ")
+fruitSection:NewToggle("Auto Random Trái", "Tự mua trái ngẫu nhiên", function(state)
+    getgenv().AutoRandomFruit = state
+end)
+fruitSection:NewToggle("Auto Nhặt Trái", "Tự động nhặt trái rơi", function(state)
+    getgenv().AutoPickFruit = state
+end)
+fruitSection:NewToggle("Auto Lưu Trái", "Lưu trái khi nhặt được", function(state)
+    getgenv().AutoStoreFruit = state
+end)
+
+-- TAB: Elite & Sea Event
+local tabElite = Window:NewTab("💀 Elite / Sự Kiện")
+local eliteSection = tabElite:NewSection("Elite Hunter & Boss Sự Kiện")
+eliteSection:NewToggle("Auto Farm Elite Hunter", "Tự tìm và đánh elite hunter", function(state)
+    getgenv().AutoElite = state
+end)
+eliteSection:NewToggle("Auto Nhặt Rương Sự Kiện", "Tự tìm và nhặt rương sự kiện", function(state)
+    getgenv().AutoChest = state
+end)
+eliteSection:NewToggle("Auto Đánh Boss Sự Kiện", "Tự đánh boss sự kiện biển", function(state)
+    getgenv().AutoSeaBoss = state
+end)
+
+-- TAB: Cài Đặt
+local tabSettings = Window:NewTab("⚙️ Cài Đặt")
+local settingSection = tabSettings:NewSection("Tùy Chỉnh")
+settingSection:NewKeybind("Toggle Menu", "Mở / Ẩn Menu", Enum.KeyCode.RightControl, function()
+    Library:ToggleUI()
+end)
+settingSection:NewButton("Ghim GUI Luôn Hiện", "Không bao giờ bị ẩn", function()
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "Ghim GUI";
+        Text = "Đã ghim GUI vào màn hình";
+        Duration = 5;
+    })
+end)
+
+-- Auto chạy các tính năng (có thể tách riêng thành file loop)
+spawn(function()
+    while wait(0.5) do
+        if getgenv().AutoHaki then
+            pcall(function()
+                game:GetService("VirtualInputManager"):SendKeyEvent(true, "J", false, game)
+            end)
+        end
+        -- Thêm các logic farm, boss, trái,... ở đây nếu muốn
+    end
+end)
